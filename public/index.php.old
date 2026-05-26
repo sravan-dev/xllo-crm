@@ -1,0 +1,81 @@
+<?php
+declare(strict_types=1);
+
+session_start();
+
+// Enable verbose error reporting for easier debugging in development
+// Comment these lines in production if you don't want errors shown to users
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', '1');
+ini_set('log_errors', '1');
+error_reporting(E_ALL);
+
+require_once __DIR__ . '/../src/bootstrap.php';
+
+$page = $_GET['page'] ?? 'dashboard';
+
+if (!is_logged_in() && $page !== 'login') {
+    header('Location: ?page=login');
+    exit;
+}
+
+switch ($page) {
+    case 'login':
+        require_once __DIR__ . '/../views/login.php';
+        break;
+    case 'logout':
+        logout();
+        header('Location: ?page=login');
+        break;
+    case 'dashboard':
+        require_once __DIR__ . '/../views/dashboard.php';
+        break;
+    case 'users':
+        require_once __DIR__ . '/../views/users.php';
+        break;
+    case 'roles':
+        require_once __DIR__ . '/../views/roles.php';
+        break;
+    case 'campaigns':
+        require_once __DIR__ . '/../views/campaigns.php';
+        break;
+    case 'leads':
+        require_once __DIR__ . '/../views/leads.php';
+        break;
+    case 'customers':
+        require_once __DIR__ . '/../views/customers.php';
+        break;
+    case 'payments':
+        require_once __DIR__ . '/../views/payments.php';
+        break;
+    case 'daily_reports':
+        require_once __DIR__ . '/../views/daily_reports.php';
+        break;
+    case 'leads_data':
+        require_once __DIR__ . '/../src/leads_data.php';
+        break;
+    case 'tasks':
+        require_once __DIR__ . '/../views/tasks.php';
+        break;
+    case 'settings':
+        require_once __DIR__ . '/../views/settings.php';
+        break;
+    case 'download_backup':
+        // Very basic secure download from data/backups only
+        $file = basename($_GET['file'] ?? '');
+        $path = realpath(__DIR__ . '/../data/backups/' . $file);
+        $base = realpath(__DIR__ . '/../data/backups');
+        if ($file && $path && strpos($path, $base) === 0 && is_file($path)) {
+            header('Content-Type: application/octet-stream');
+            header('Content-Disposition: attachment; filename=' . $file);
+            header('Content-Length: ' . filesize($path));
+            readfile($path);
+        } else {
+            http_response_code(404);
+            echo 'File not found';
+        }
+        break;
+    default:
+        http_response_code(404);
+        echo 'Not Found';
+}

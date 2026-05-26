@@ -1,0 +1,27 @@
+PIXMATE CRM v3 - Main Modules
+==============================
+
+1.  Dashboard
+2.  Attendance
+3.  Leads
+4.  Customers
+5.  Sales Report
+6.  Monthly Customers
+7.  Payments
+8.  Purchase Bills
+9.  Expense Bills
+10. Salary
+11. Targets
+12. Tasks
+13. Users
+14. Roles
+15. Account Closing
+16. Address Types
+17. Sales Types
+18. Settings
+19. Activity History
+20. Report Dashboard
+21. Export Database
+22. Daily Reports
+23. Login
+24. Support Send
